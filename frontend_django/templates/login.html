@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login CPF</title>
+</head>
+<body>
+  <h1>Login</h1>
+  {% if message %}
+    {% if message.0 == 'success' %}
+      <p style="color:green;">{{ message.1 }}</p>
+    {% else %}
+      <p style="color:red;">{{ message.1 }}</p>
+    {% endif %}
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>CPF: <input type="text" name="cpf" /></label><br/>
+    <label>Senha: <input type="password" name="password" /></label><br/>
+    <button type="submit">Entrar</button>
+  </form>
+</body>
+</html>
